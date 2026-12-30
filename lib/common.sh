@@ -6,23 +6,25 @@ OUT_DIR=""
 IMPORT_DIR=""
 BUSINESS_DATE=""
 WAIT_SEC=0
+DONE_DIR=""
 
 die() {
   printf 'ERROR %s\n' "$2" >&2
   exit "$1"
 }
 
-# 引数: [--in DIR] [--out DIR] [--import-dir DIR] [--wait SEC] 業務日付(YYYYMMDD)
+# 引数: [--in DIR] [--out DIR] [--import-dir DIR] [--wait SEC] [--done-dir DIR] 業務日付(YYYYMMDD)
 parse_args() {
   while [ $# -gt 0 ]; do
     case "$1" in
-      --in | --out | --import-dir | --wait)
+      --in | --out | --import-dir | --wait | --done-dir)
         [ $# -ge 2 ] || die 2 "value required: $1"
         case "$1" in
           --in) IN_DIR="$2" ;;
           --out) OUT_DIR="$2" ;;
           --import-dir) IMPORT_DIR="$2" ;;
           --wait) WAIT_SEC="$2" ;;
+          --done-dir) DONE_DIR="$2" ;;
         esac
         shift 2
         ;;

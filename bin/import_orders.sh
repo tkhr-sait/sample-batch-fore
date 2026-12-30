@@ -34,6 +34,11 @@ rm -- "$JOB_OUT.tmp/orders.unsorted"
 accepted="$(wc -l <"$JOB_OUT.tmp/orders.csv")"
 rejected="$(wc -l <"$JOB_OUT.tmp/rejects.csv")"
 commit_output
+# --done-dir があれば、取り込んだ入力を片づける(入力の置き場には残さない)
+if [ -n "$DONE_DIR" ]; then
+  mkdir -p -- "$DONE_DIR/$BUSINESS_DATE"
+  mv -- "$orders" "$DONE_DIR/$BUSINESS_DATE/"
+fi
 
 printf '受注取込 業務日付=%s 取込=%d件 除外=%d件\n' "$BUSINESS_DATE" "$accepted" "$rejected"
 [ "$rejected" -eq 0 ] || printf 'WARN rejected=%d\n' "$rejected" >&2
